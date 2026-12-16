@@ -1,0 +1,34 @@
+.form-overlay {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 400px;
+    height: auto;
+
+    border-radius: 8px;
+    padding: 20px;
+
+    background-color: white;
+}
+
+form {
+    margin: 0;
+}
