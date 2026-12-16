@@ -5,6 +5,7 @@ import { CustomerPage, CustomerDetailsPage } from "../pages/customers/index";
 import { Booking } from "../pages/bookings/index";
 import AuthLayout from "../layouts/AuthLayout";
 import { LoginPage, RegisterPage } from "../pages/auth/index";
+import { CinemaPage } from "../pages/cinemas/index";
 import ProtectedRoute from "./ProtectedRoute";
 
 export const router = createBrowserRouter([
@@ -39,6 +40,13 @@ export const router = createBrowserRouter([
           { index: true, Component: Booking },
         ]
       },
+      {
+        path: "cinemas",
+        element: <ProtectedRoute allowedRoles={["Admin", "Customer"]}/>,
+        children: [
+          {index: true, Component: CinemaPage}
+        ]
+      }
     ]
   },
   {

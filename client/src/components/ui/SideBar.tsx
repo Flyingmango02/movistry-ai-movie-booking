@@ -9,6 +9,7 @@ function SideBar() {
                 {(user?.role === "Customer" || user?.role === "Admin") && <NavLink to="/movies">Movies</NavLink>}
                 {user?.role === "Admin" && <NavLink to="/customers">Customers</NavLink>}
                 <NavLink to="/bookings">Bookings</NavLink>
+                {(user?.role === "Customer" || user?.role === "Admin") && <NavLink to="/cinemas">Cinemas</NavLink>}
             </nav>
         </div>
     );

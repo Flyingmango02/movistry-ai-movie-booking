@@ -5,7 +5,8 @@ const permissions = {
         "movie:update",
         "movie:delete",
         "customer:view",
-        "customer:create"
+        "customer:create",
+        "cinema:create"
     ],
 
     Customer: [
