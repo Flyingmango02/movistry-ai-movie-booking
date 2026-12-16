@@ -1,6 +1,6 @@
 const Customer = require("../models/customerModel");
+const User = require("../models/userModel");
 
-// Should change to customerController -> adminController
 const getCustomersPage = async (req, res) => {
     try {
         const customers = await Customer.findAll();
@@ -71,7 +71,7 @@ const createCustomer = async (req, res) => {
             });
         }
 
-        const newCustomer = new Customer(name.trim(), email.trim(), phone_num.trim(), "Customer");
+        const newCustomer = new User(name.trim(), email.trim(), phone_num.trim(), "Customer");
         const result = await newCustomer.create();
 
         if (!result) {
@@ -95,14 +95,15 @@ const createCustomer = async (req, res) => {
 const deleteCustomer = async (req, res) => {
     try {
         const { id } = req.params;
+        const customerId = Number(id);
 
-        if (!id || typeof id === "number" || id <= 0) {
+        if (!Number.isInteger(customerId) || customerId <= 0) {
             return res.status(400).json({
                 message: "Invalid id."
             });
         }
 
-        const customer = Customer.findById(id);
+        const customer = await Customer.findById(id);
 
         if (!customer) {
             return res.status(404).json({
