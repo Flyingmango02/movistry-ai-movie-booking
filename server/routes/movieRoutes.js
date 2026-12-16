@@ -6,9 +6,9 @@ const movieController = require('../controllers/movieController');
 const authenticate = require('../middleware/authenticate');
 const authorize = require('../middleware/authorize');
 
-router.get('/', authenticate, authorize("movie:view"), movieController.getMoviePage);
+router.get('/', authenticate, movieController.getMoviePage);
 router.post('/', authenticate, authorize("movie:create"), movieController.createMovie);
-router.get('/:id', authenticate, authorize("movie:view"), movieController.getMovieDetailsPage);
+router.get('/:id', authenticate, movieController.getMovieDetailsPage);
 router.put('/:id', authenticate, authorize("movie:update"), movieController.updateMovie);
 router.delete('/:id', authenticate, authorize("movie:delete"), movieController.deleteMovie);
 

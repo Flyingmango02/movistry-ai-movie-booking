@@ -1,6 +1,5 @@
 const permissions = {
     Admin: [
-        "movie:view",
         "movie:create",
         "movie:update",
         "movie:delete",
@@ -10,7 +9,6 @@ const permissions = {
     ],
 
     Customer: [
-        "movie:view",
     ]
 }
 
