@@ -6,6 +6,7 @@ import { Booking } from "../pages/bookings/index";
 import AuthLayout from "../layouts/AuthLayout";
 import { LoginPage, RegisterPage } from "../pages/auth/index";
 import { CinemaPage } from "../pages/cinemas/index";
+import { EditHallsPage } from "../pages/halls/index";
 import ProtectedRoute from "./ProtectedRoute";
 
 export const router = createBrowserRouter([
@@ -44,7 +45,25 @@ export const router = createBrowserRouter([
         path: "cinemas",
         element: <ProtectedRoute allowedRoles={["Admin", "Customer"]}/>,
         children: [
-          {index: true, Component: CinemaPage}
+          {index: true, Component: CinemaPage},
+          {
+            path: ":cinemaId",
+            children: [
+              {
+                path: "halls",
+                element: <ProtectedRoute allowedRoles={["Admin", "Customer"]}/>,
+                children: [
+                  {
+                    path: "manage",
+                    element: <ProtectedRoute allowedRoles={["Admin"]}/>,
+                    children: [
+                      {index: true, Component: EditHallsPage}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         ]
       }
     ]

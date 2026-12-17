@@ -4,7 +4,8 @@ export type Permission =
     | "movie:delete"
     | "customer:view"
     | "customer:create"
-    | "cinema:create";
+    | "cinema:create"
+    | "hall:view";
 
 export type Role = "Admin" | "Customer";
 
@@ -15,7 +16,8 @@ export const permissions: Record<Role, Permission[]> = {
         "movie:delete",
         "customer:view",
         "customer:create",
-        "cinema:create"
+        "cinema:create",
+        "hall:view"
     ],
 
     Customer: [

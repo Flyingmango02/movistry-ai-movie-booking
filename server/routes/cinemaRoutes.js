@@ -6,7 +6,9 @@ const authenticate = require('../middleware/authenticate');
 const authorize = require('../middleware/authorize');
 
 const cinemaController = require('../controllers/cinemaController');
+const hallController = require('../controllers/hallController');
 
 router.get('/', authenticate, cinemaController.getCinemas);
+router.get('/:cinemaId/halls', authenticate, authorize("hall:view"), hallController.getHallsByCinema);
 
 module.exports = router;

@@ -5,15 +5,18 @@ import type { Cinema } from "../../types/cinemas.types";
 import Toast from "../../components/ui/toast/Toast";
 import type { ToastData } from "../../components/ui/toast/Toast";
 import cinemaApi from "../../features/cinema";
+import { Link } from "react-router";
 
 function CinemaPage() {
     const { user } = useAuth();
     const [cinemas, setCinemas] = useState<Cinema[]>([]);
     const [toast, setToast] = useState<ToastData | null>(null);
+    const [isLoading, setLoading] = useState<boolean>(true);
 
     useEffect(() => {
         const getCinemas = async () => {
             try {
+                setLoading(true);
                 const data = await cinemaApi.getAllCinemas();
 
                 setCinemas(data);
@@ -31,12 +34,18 @@ function CinemaPage() {
                         type: "error"
                     });
                 }
+            } finally {
+                setLoading(false);
             }
         }
 
         getCinemas();
 
     }, []);
+
+    if (isLoading) {
+        return <p>Loading Cinemas...</p>
+    }
 
     return (
         <div className="cinema-container">
@@ -46,11 +55,10 @@ function CinemaPage() {
             {cinemas.length > 0 ? (
                 <ul>
                     {cinemas.map((cinema) => (
-                        <a href="" key={cinema.id}>
-                            <li>
-                                {cinema.name}
-                            </li>
-                        </a>
+                        <li key={cinema.id}>
+                            <Link to="">{cinema.name}</Link>
+                            <Can role={user?.role} permission={"hall:view"}><button><Link to={`${cinema.id}/halls/manage`}>Manage</Link></button></Can>
+                        </li>
                     ))}
                 </ul>
             ) : "No cinemas found."}

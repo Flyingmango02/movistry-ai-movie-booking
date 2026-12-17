@@ -10,9 +10,10 @@ class Cinema {
     }
 
     static async findAll() {
-        const text = "SELECT * FROM cinemas;";
+        const text = "SELECT * FROM cinemas WHERE status = $1;";
+        const value = ["Active"];
 
-        const res = await pool.query(text);
+        const res = await pool.query(text, value);
 
         return res.rows;
     }
