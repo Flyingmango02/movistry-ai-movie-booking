@@ -49,7 +49,7 @@ const createCinema = async (req, res) => {
 
         return res.status(201).json({
             message: "Successfully created new cinema.",
-            data: result
+            cinema: result
         });
     } catch (err) {
         console.error(err);
